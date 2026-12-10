@@ -1,0 +1,11 @@
+/input/*
+!/input/.gitkeep
+/work/*
+!/work/.gitkeep
+/tmp/*
+!/tmp/.gitkeep
+/logs/*
+!/logs/.gitkeep
+/output/*
+!/output/.gitkeep
+/.agents/skills/omnicad-skill/
