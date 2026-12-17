@@ -1,5 +1,8 @@
 /input/*
 !/input/.gitkeep
+!/input/Основные документы/
+/input/Основные документы/*
+!/input/Основные документы/.gitkeep
 /work/*
 !/work/.gitkeep
 /tmp/*
@@ -9,3 +12,5 @@
 /output/*
 !/output/.gitkeep
 /.agents/skills/omnicad-skill/
+__pycache__/
+*.py[cod]
