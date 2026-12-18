@@ -187,13 +187,16 @@ def main():
     doc, pdfium = open_pdf(SAMPLE)
     try:
         page = PdfiumPage(doc[0], 0) if pdfium else doc[0]
+        if native(page).strip():
+            raise ValueError("В контрольном PDF есть готовый текст. Для пробы нужна исходная страница без текстового слоя.")
         values, method, issue = extract(page, args, resolution(page, None))
         text = values["text"]
-        missing = [line for line in EXPECTED if line not in text]
+        lines = tuple(s.strip() for s in text.splitlines() if s.strip())
+        missing = [line for line in EXPECTED if line not in lines]
         # An identifier mismatch matters, even if the basic language checks pass.
-        passed = all(s in text for s in ("Проверка", "Circuit", "12,5", "1000/5"))
+        passed = not issue and all(s in text for s in ("Проверка", "Circuit", "12,5", "1000/5"))
         print(json.dumps(dict(python=sys.executable, method=method, issue=issue, text=text,
-                              missing=missing, functional=passed), ensure_ascii=False))
+                              missing=missing, exact=lines == EXPECTED, functional=passed), ensure_ascii=False))
         return 0 if passed else 2
     finally:
         doc.close()
